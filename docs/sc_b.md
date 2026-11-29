@@ -174,6 +174,17 @@ See the app: http://localhost:8080/
 
 # Part III - Wiki
 
+> Browser
+
+- It turns out large amount of open source projects can be easily set up with docker compose and you can mix those projects to match your needs, you just need to follow guides in the documentation. In this part we will try to set up wiki pages with docs.js but we will mix things up by adding outside authentication (ory or something idk) or maybe caching (redis can do that I guess) or reverse proxy (nginex will do, but who needs that?).
+- Show where to find instructions on how to set up things like those
+
+> vscode
+
+- show ready compose.yaml and compare it to indtructions
+
+> At this point video will be probably long enough so in terms of Kibernetes we will be just scraytching surface
+
 # Part IV - Kubernetes
 
 > browser
@@ -192,9 +203,46 @@ See the app: http://localhost:8080/
   - control plane (master node)
 - cluster 
 
-- deployment
+- deployment (and replica set)
 - service
 - configmap
 - secret 
 - ingress 
 - (there are more, but won't be discussed)
+
+## Simple app (even simpler than in part I)
+
+> vscode
+
+- `minicube start` to start cluster
+- `kubectl get nodes` we only have one node so its control-plane
+- `kubectl create deployment` 
+- `kubectl get deployments`
+- `kubectl get pods`
+- what was the difference again?
+- `kubectl expose deployment` to create service
+- `kubectl get services`
+- what was the difference between service and deployment?
+- `kubectl describe ...`
+
+> browser
+
+- `minikube service` to see efects
+- what this commadn does not do
+
+> vscode
+
+- `kubectl scale` finnaly some orchestration
+- `kubectl get deployment` again to see scaling
+- `kubectl get rs` to see scaling?
+- what was the difference difference between replicaset and deployment?
+- `kubectl get pods` again to see ... scaling 
+- you can delete things to
+- `kubectl delete ...`
+- `minicube delete --all` end of demonstration
+
+> browser
+
+- if in doubt read documentation
+- [Kubernetes Documentation](https://kubernetes.io/docs/home/)
+- [Minikube Documentation](https://minikube.sigs.k8s.io/docs/)
