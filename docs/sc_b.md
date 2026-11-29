@@ -1,4 +1,4 @@
-# Super duper scenario
+# Scenario
 
 # Part I - first docker
 
