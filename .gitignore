@@ -1,6 +1,6 @@
-# ################ #
-/target/* 
-# niepotrzebne ??? #
+# ignore java build artifacts
+**/target/* 
+# ignore .env files with sensitive data
+**/.env
 
-
-.vscode/
+**/.vscode/
