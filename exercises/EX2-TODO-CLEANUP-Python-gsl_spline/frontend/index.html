@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Interpolacja sklejana</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <h1>Interpolacja sklejana</h1>
+
+    <h3>Punkty interpolacyjne</h3>
+
+    <div id="points">
+
+        <div class="point">
+            <input type="number" placeholder="X" value="0">
+            <input type="number" placeholder="Y" value="1">
+            <button onclick="removePoint(this)">Usuń</button>
+        </div>
+
+        <div class="point">
+            <input type="number" placeholder="X" value="1">
+            <input type="number" placeholder="Y" value="3">
+            <button onclick="removePoint(this)">Usuń</button>
+        </div>
+
+        <div class="point">
+            <input type="number" placeholder="X" value="2">
+            <input type="number" placeholder="Y" value="2">
+            <button onclick="removePoint(this)">Usuń</button>
+        </div>
+
+        <div class="point">
+            <input type="number" placeholder="X" value="3">
+            <input type="number" placeholder="Y" value="5">
+            <button onclick="removePoint(this)">Usuń</button>
+        </div>
+
+    </div>
+
+    <button onclick="addPoint()">
+        Dodaj punkt
+    </button>
+
+    <button onclick="interpolate()">
+        Interpoluj
+    </button>
+
+    <p id="error"></p>
+
+    <h3>Wykres</h3>
+
+    <canvas
+        id="chart"
+        width="900"
+        height="500">
+    </canvas>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,69 @@
+services:
+ db:
+   image: postgres:18
+   environment:
+     POSTGRES_DB: ${DB_NAME}
+     POSTGRES_USER: ${DB_USER}
+     POSTGRES_PASSWORD: ${DB_PASS}
+   restart: unless-stopped
+   volumes:
+     - db-data:/var/lib/postgresql
+   healthcheck:
+     test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+     interval: 5s
+     timeout: 5s
+     retries: 10
+
+
+ wiki:
+   image: ghcr.io/requarks/wiki:3
+   depends_on:
+     db:
+       condition: service_healthy
+   environment:
+     ADMIN_EMAIL: ${ADMIN_EMAIL}
+     ADMIN_PASS: ${ADMIN_PASS}
+     DB_TYPE: postgres
+     DB_HOST: db
+     DB_USER: ${DB_USER}
+     DB_PASS: ${DB_PASS}
+     DB_NAME: ${DB_NAME}
+   restart: unless-stopped
+   ports:
+     - "80:3000"
+
+
+ # uptime-kuma:
+ #   image: louislam/uptime-kuma:2
+ #   container_name: uptime-kuma
+ #   restart: always
+ #   ports:
+ #     - "3001:3001" 
+ #   volumes:
+ #     - /path/to/data:/app/data
+ #   environment:
+ #     - TZ=UTC
+ #     - UMASK=0022
+ #   # networks:
+ #   #   - kuma_network  # add your own custom network config
+ #   healthcheck:
+ #     test: ["CMD", "curl", "-f", "http://localhost:3001"]
+ #     interval: 30s
+ #     retries: 3
+ #     start_period: 10s
+ #     timeout: 5s
+ #   logging:
+ #     driver: "json-file"
+ #     options:
+ #       max-size: "10m"
+ #       max-file: "3"
+volumes:
+ db-data:
+ # kuma-data:
+
+# Remember about .env:
+# DB_NAME=wiki
+# DB_USER=wikijs
+# DB_PASS=wikijsrocks
+# ADMIN_EMAIL=user@example.com
+# ADMIN_PASS=SuperSecret123
