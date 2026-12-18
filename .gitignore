@@ -2,5 +2,5 @@
 **/target/* 
 # ignore .env files with sensitive data
 **/.env
-
+# ignore configuration files in .vscode directories
 **/.vscode/
