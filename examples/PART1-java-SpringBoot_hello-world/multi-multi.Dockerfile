@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 # from https://gist.github.com/gabrielbauman/b518981a730c7ff397a8140dc1204628
 # Cache maven dependencies as an intermediate docker image
 # (This only happens when pom.xml changes or you clear your docker image cache)
