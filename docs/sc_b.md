@@ -211,7 +211,7 @@ See the app: http://localhost:8080/
 
 - let's start wiki container again - `docker start part3-wiki-wiki-1` 
 
-You can also add reverse proxy using nginx and some caching with Redis if you want - the 
+You can also add reverse proxy using nginx. Materials are on our GitHub - check them out if you want.
 
 # Part IV - Kubernetes
 
