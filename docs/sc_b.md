@@ -176,9 +176,7 @@ See the app: http://localhost:8080/
 
 > Browser
 
-- It turns out large amount of open source projects can be easily set up with docker compose and you can mix those projects to match your needs, you just need to follow guides in the documentation. In this part we will try to set up wiki pages with docs.js but we will mix things up by adding outside authentication (ory or something idk) or maybe caching (redis can do that I guess) or reverse proxy (nginex will do, but who needs that?).
-- Show where to find instructions on how to set up things like those
-
+- there are loads of ready-to-use images, so let's together build our own wiki with monitoring system, so we know when it's down
 - https://hub.docker.com/r/requarks/wiki - our base image
 - https://docs.js.wiki/setup/installation#install-using-containers - simple docker-compose; let's copy it
 
@@ -198,15 +196,22 @@ See the app: http://localhost:8080/
 - `docker compose up`
 
 > browser
-- http://localhost:3001/ 
-
-@@@@@@@@@@@@@@@@@@@ to be continued
+- http://localhost:3001/ - add new monitor - HTTP, URL: http://wiki:3000 (why wiki and not localhost? Because they're in an internal network, so kuma sees wiki as 'wiki' on port number 3000)
 
 > vscode
 
-- show ready compose.yaml and compare it to indtructions
+- let's see what are the names so we could make some crash - `docker compose ps`
+- let's make simulation of the crash - `docker stop part3-wiki-wiki-1` 
 
-> At this point video will be probably long enough so in terms of Kibernetes we will be just scraytching surface
+> browser 
+
+- we see, that kuma works
+
+> vscode
+
+- let's start wiki container again - `docker start part3-wiki-wiki-1` 
+
+You can also add reverse proxy using nginx and some caching with Redis if you want - the 
 
 # Part IV - Kubernetes
 
