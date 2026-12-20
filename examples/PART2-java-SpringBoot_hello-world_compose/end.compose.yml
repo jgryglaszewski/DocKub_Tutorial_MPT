@@ -1,44 +1,44 @@
 services:
-  db:
-    build: ./db
-    environment:
-      POSTGRES_DB: helloworld
-      POSTGRES_USER: app
-      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env file or read README.md}
-    volumes:
-      - postgres-data:/var/lib/postgresql/data
-    networks:
-      - db-network
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U app -d helloworld"]
-      interval: 2s
-      timeout: 3s
-      retries: 10
-      start_period: 2s
-  backend:
-    build: ./backend
-    ports:
-      - "8000:8080"
-    environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/helloworld
-      SPRING_DATASOURCE_USERNAME: app
-      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env file or read README.md}
-      APP_CORS_ALLOWED_ORIGINS: ${APP_CORS_ALLOWED_ORIGINS:?Set APP_CORS_ALLOWED_ORIGINS in .env file or read README.md}
-    depends_on:
-      db:
-        condition: service_healthy
-    networks:
-      - db-network
-      - default
-  frontend:
-    build: ./frontend
-    ports:
-      - "8080:80"
-    # networks:
-    #   - default
+    db:
+        build: ./db
+        environment:
+            POSTGRES_DB: helloworld
+            POSTGRES_USER: app
+            POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env file or read README.md}
+        volumes:
+            - postgres-data:/var/lib/postgresql/data
+        networks:
+            - db-network
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U app -d helloworld"]
+            interval: 2s
+            timeout: 3s
+            retries: 10
+            start_period: 2s
+    backend:
+        build: ./backend
+        ports:
+            - "8000:8080"
+        environment:
+            SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/helloworld
+            SPRING_DATASOURCE_USERNAME: app
+            SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env file or read README.md}
+            APP_CORS_ALLOWED_ORIGINS: ${APP_CORS_ALLOWED_ORIGINS:?Set APP_CORS_ALLOWED_ORIGINS in .env file or read README.md}
+        depends_on:
+            db:
+                condition: service_healthy
+        networks:
+            - db-network
+            - default
+    frontend:
+        build: ./frontend
+        ports:
+            - "8080:80"
+        # networks:
+        #     - default
 volumes:
-  postgres-data:
+    postgres-data:
 networks:
-  db-network:
-    internal: true
-#  default: {}
+    db-network:
+        internal: true
+    # default: {}
