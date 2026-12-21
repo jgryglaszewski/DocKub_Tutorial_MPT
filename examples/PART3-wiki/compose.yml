@@ -35,7 +35,7 @@ services:
     ports:
       - "3001:3001"  # This maps the container port "3001" to the host port "3001"
     volumes:
-      - kuma-data:/app/data  # Configuring persistent storage
+      - uptime-kuma-data:/app/data  # Configuring persistent storage
     environment:
       - TZ=UTC  # Set the timezone (change to your preferred local timezone so monitoring times are the same)
       - UMASK=0022  # Set your file permissions manually
@@ -57,6 +57,7 @@ services:
 #   kuma_network:
 #     driver: bridge
 
+  
 volumes:
   db-data:
-  kuma-data:
+  uptime-kuma-data:
