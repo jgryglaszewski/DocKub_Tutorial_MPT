@@ -8,16 +8,13 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @SpringBootApplication
 public class HelloWorld {
-
 	@RequestMapping("/hello")
 	String home() {
 		return "Hello World!";
 	}
-
 	public static void main(String[] args) {
 		SpringApplication.run(HelloWorld.class, args);
 	}
-
 }
 
 // mvn spring-boot:run - without Docker

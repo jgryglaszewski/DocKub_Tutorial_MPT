@@ -8,7 +8,6 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
 public class CorsConfig {
-
     @Bean
     WebMvcConfigurer corsConfigurer(
             @Value("${app.cors.allowed-origins}") String allowedOrigins) {
