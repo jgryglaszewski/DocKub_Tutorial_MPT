@@ -34,11 +34,8 @@ services:
         build: ./frontend
         ports:
             - "8080:80"
-        # networks:
-        #     - default
 volumes:
     postgres-data:
 networks:
     db-network:
         internal: true
-    # default: {}
